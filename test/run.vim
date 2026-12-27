@@ -77,6 +77,14 @@ function! Test_outside() abort
   call s:git(dir, 'init -q && git symbolic-ref HEAD refs/heads/later')
   call assert_equal('later', s:line())
   call assert_match('later  .*' . fnamemodify(dir, ':t'), execute('BranchManager'))
+  " On one line, even in a narrow window.
+  let columns = &columns
+  for size in [20, 40, 60]
+    let &columns = size
+    let shown = substitute(execute('BranchManager'), '\n', '', 'g')
+    call assert_true(shown =~# '^later' && strdisplaywidth(shown) < size, size . shown)
+  endfor
+  let &columns = columns
   " And removed.
   call delete(dir . '/.git', 'rf')
   call assert_equal('', s:line())

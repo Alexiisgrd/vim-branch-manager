@@ -223,15 +223,23 @@ function! branchmanager#show() abort
     echo 'BranchManager: not in a Git repository'
     return
   endif
+  let name = info.detached ? 'commit ' . info.name . ' (no branch)' : info.name
+  let state = info.state ==# '' ? '' : '  ' . info.state . ' in progress'
   echohl Title
-  echo info.detached ? 'commit ' . info.name . ' (no branch)' : info.name
+  echo name
+  echohl WarningMsg
+  echon state
   echohl None
-  if info.state !=# ''
-    echohl WarningMsg
-    echon '  ' . info.state . ' in progress'
-    echohl None
+  " On one line, or Vim asks to press Enter: the end of the path matters more.
+  let room = &columns - strdisplaywidth(name . state) - 3 - (&showcmd ? 11 : 0) - (&ruler ? 19 : 0)
+  let root = strtrans(fnamemodify(info.root, ':~'))
+  if strdisplaywidth(root) > room
+    while root !=# '' && strdisplaywidth(root) > room - 2
+      let root = substitute(root, '^.', '', '')
+    endwhile
+    let root = root ==# '' ? '' : '..' . root
   endif
-  echon '  ' . fnamemodify(info.root, ':~')
+  echon root ==# '' ? '' : '  ' . root
 endfunction
 
 let &cpo = s:save_cpo

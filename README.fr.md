@@ -1,31 +1,31 @@
 # vim-branch-manager
 
-[English](README.md) | Francais
+[English](README.md) | Français
 
-**La branche Git de votre fichier, dans la barre d'etat.** Aucun programme
-n'est lance : Vim n'est jamais ralenti. Pour tous les Vim depuis 8.0.
+**La branche Git de votre fichier, dans la barre d'état.** Aucun programme
+n'est lancé : Vim n'est jamais ralenti. Pour tous les Vim depuis 8.0.
 
-![la branche dans la barre d'etat](assets/demo.gif)
+![la branche dans la barre d'état](assets/demo.gif)
 
-- **Toujours la bonne** : chaque fenetre montre la branche de son propre
+- **Toujours la bonne** : chaque fenêtre montre la branche de son propre
   fichier, dans les worktrees et les sous-modules aussi.
 - **Ce qui est en cours** : `main|MERGE`, `REBASE`, `PICK`, `REVERT`, `BISECT`.
 - **Pas de branche ?** Le commit : `(1a2b3c4)`.
-- **Leger** : il lit les fichiers du dossier `.git`, et seulement quand quelque
+- **Léger** : il lit les fichiers du dossier `.git`, et seulement quand quelque
   chose a pu changer.
 - **Marche avec
   [vim-status-quo](https://github.com/Alexiisgrd/vim-status-quo)**, sans rien
-  regler, ou dans votre propre `'statusline'`.
+  régler, ou dans votre propre `'statusline'`.
 - **Marche avec [vim-tuner](https://github.com/Alexiisgrd/vim-tuner)** : les
-  options sont dans `:Tuner`. Aucun des deux n'est necessaire.
-- **ASCII simple**, et aucune couleur a lui.
-- Teste sur Vim 8.0.0000 et sur Vim 9.
+  options sont dans `:Tuner`. Aucun des deux n'est nécessaire.
+- **ASCII simple**, et aucune couleur à lui.
+- Testé sur Vim 8.0.0000 et sur Vim 9.
 
-## Captures d'ecran
+## Captures d'écran
 
-Deux depots, dont un avec une fusion en cours :
+Deux dépôts, dont un avec une fusion en cours :
 
-![deux depots](assets/windows.png)
+![deux dépôts](assets/windows.png)
 
 | Les options dans vim-tuner | Vim 8.0.0000, seul, dans `'statusline'` |
 | --- | --- |
@@ -33,7 +33,7 @@ Deux depots, dont un avec une fusion en cours :
 
 ## Installation
 
-Le depot suit l'organisation habituelle des plugins : toutes les methodes
+Le dépôt suit l'organisation habituelle des plugins : toutes les méthodes
 conviennent.
 
 ### [Pathogen](https://github.com/tpope/vim-pathogen)
@@ -43,11 +43,11 @@ cd ~/.vim/bundle
 git clone https://github.com/Alexiisgrd/vim-branch-manager.git
 ```
 
-Lancez ensuite `:Helptags` une fois pour creer les index de l'aide.
+Lancez ensuite `:Helptags` une fois pour créer les index de l'aide.
 
 ### Paquets natifs de Vim 8
 
-Aucun gestionnaire de plugins n'est necessaire (voir `:help packages`) :
+Aucun gestionnaire de plugins n'est nécessaire (voir `:help packages`) :
 
 ```sh
 mkdir -p ~/.vim/pack/plugins/start
@@ -88,15 +88,15 @@ call dein#add('Alexiisgrd/vim-branch-manager')
 
 Puis `:call dein#install()`.
 
-### A la main
+### À la main
 
 Copiez `plugin/`, `autoload/` et `doc/` dans `~/.vim/` (ou `vimfiles\` sous
 Windows), puis lancez `:helptags ~/.vim/doc`.
 
 ## Utilisation
 
-Avec vim-status-quo, la branche est la tout de suite. Sans lui, ajoutez-la a
-votre propre barre d'etat :
+Avec vim-status-quo, la branche est là tout de suite. Sans lui, ajoutez-la à
+votre propre barre d'état :
 
 ```vim
 set laststatus=2
@@ -104,15 +104,15 @@ set statusline=%{branchmanager#statusline()}\ %f\ %m%=%l:%c
 ```
 
 `:BranchManager` affiche la branche, ce qui est en cours et le dossier du
-depot.
+dépôt.
 
-Une branche changee dans un autre terminal s'affiche quand Vim reprend le
-focus, si votre terminal le signale, sinon apres la touche suivante et une
-pause de `'updatetime'` (4 secondes par defaut).
+Une branche changée dans un autre terminal s'affiche quand Vim reprend le
+focus, si votre terminal le signale, sinon après la touche suivante et une
+pause de `'updatetime'` (4 secondes par défaut).
 
 ## Configuration
 
-Les valeurs par defaut :
+Les valeurs par défaut :
 
 ```vim
 let g:branchmanager_prefix = ''     " texte devant le nom, par ex. 'git:'
@@ -126,8 +126,8 @@ let g:branchmanager_state = 1       " montrer MERGE, REBASE...
 let branch = get(g:, 'loaded_branchmanager', 0) ? branchmanager#name() : ''
 ```
 
-`branchmanager#info()` donne aussi l'etat et les dossiers du depot, et
-l'evenement `User BranchManagerChanged` dit quand redessiner. Voir `:help
+`branchmanager#info()` donne aussi l'état et les dossiers du dépôt, et
+l'événement `User BranchManagerChanged` dit quand redessiner. Voir `:help
 branchmanager-functions@fr`.
 
 ## Lancer les tests

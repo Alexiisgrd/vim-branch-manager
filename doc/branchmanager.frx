@@ -1,0 +1,124 @@
+*branchmanager.txt*  Le nom de la branche Git courante.
+
+Auteur :  Alexiisgrd
+Licence : MIT (voir le fichier LICENSE)
+Besoin :  Vim 8.0 ou plus recent
+
+==============================================================================
+SOMMAIRE                                              *branchmanager-contents*
+
+  1. Introduction ............................ |branchmanager-intro|
+  2. Utilisation ............................. |branchmanager-usage|
+  3. Fonctions ............................... |branchmanager-functions|
+  4. Options ................................. |branchmanager-options|
+  5. Limites ................................. |branchmanager-limits|
+
+==============================================================================
+1. INTRODUCTION                                          *branchmanager-intro*
+
+Le plugin connait la branche Git du fichier de chaque fenetre, pour la barre
+d'etat et pour les autres plugins. Il lit les fichiers du dossier .git et ne
+lance aucun programme : il ne ralentit donc jamais Vim.
+
+Il marche avec tous les Vim depuis 8.0.0000.
+
+==============================================================================
+2. UTILISATION                                           *branchmanager-usage*
+
+Avec vim-status-quo, la branche est dans la barre d'etat, sans rien regler.
+Sans lui, ajoutez la branche a votre propre 'statusline' : >
+
+    set laststatus=2
+    set statusline=%{branchmanager#statusline()}\ %f\ %m%=%l:%c
+<
+Ce qui s'affiche :
+
+  main              la branche
+  (1a2b3c4)         pas de branche : le commit
+  main|MERGE        une fusion est en cours. Il y a aussi REBASE, AM
+                    (git am), PICK (git cherry-pick), REVERT et BISECT.
+                    Pendant un rebase, c'est la branche deplacee.
+  rien              le fichier n'est pas dans un depot Git
+
+Cela marche aussi dans les worktrees et les sous-modules, chacun avec sa
+propre branche.
+
+                                                              *:BranchManager*
+:BranchManager          Afficher la branche, ce qui est en cours et le dossier
+                        du depot.
+
+                                                       *<Plug>(branchmanager)*
+<Plug>(branchmanager)   Raccourci du mode normal qui lance |:BranchManager|.
+
+==============================================================================
+3. FONCTIONS                                         *branchmanager-functions*
+
+Un plugin peut s'en servir quand elles sont la : >
+
+    let branch = get(g:, 'loaded_branchmanager', 0) ? branchmanager#name() : ''
+<
+Elles ne lisent le disque que pour un dossier jamais vu.
+
+                                                  *branchmanager#statusline()*
+branchmanager#statusline()
+                        Le texte ci-dessus, pour le tampon courant.
+
+                                                        *branchmanager#name()*
+branchmanager#name([{buf}])
+                        Le nom de la branche seul, ou le debut du commit. ''
+                        en dehors d'un depot. {buf} est un tampon comme dans
+                        |bufname()| ; par defaut, le tampon courant.
+
+                                                        *branchmanager#info()*
+branchmanager#info([{buf}])
+                        Un dictionnaire :
+                          name      comme ci-dessus
+                          state     "MERGE", "REBASE"... ou ""
+                          detached  1 quand il n'y a pas de branche
+                          root      le dossier des fichiers
+                          gitdir    le dossier de Git
+
+                                                       *branchmanager#check()*
+branchmanager#check()   Regarder de nouveau les depots de la page d'onglets.
+                        Le plugin le fait quand vous entrez dans un tampon,
+                        ecrivez un fichier ou lancez une commande du shell,
+                        quand Vim reprend le focus, et quand aucune touche
+                        n'est pressee pendant 'updatetime'.
+
+                                                        *BranchManagerChanged*
+User BranchManagerChanged
+                        Declenche quand la branche ou l'etat d'un depot
+                        visible a change : >
+                            autocmd User BranchManagerChanged call foo#update()
+<
+==============================================================================
+4. OPTIONS                                             *branchmanager-options*
+
+Avec vim-tuner, ces options sont dans ":Tuner vim-branch-manager".
+
+                                                      *g:branchmanager_prefix*
+g:branchmanager_prefix  Texte devant le nom, par exemple 'git:'. Defaut : ''
+
+                                                      *g:branchmanager_length*
+g:branchmanager_length  Le nom le plus long affiche, en caracteres. Un nom
+                        plus long est coupe et finit par "..". 0 : pas de
+                        limite. Defaut : 30
+
+                                                       *g:branchmanager_state*
+g:branchmanager_state   1 : montrer ce qui est en cours. Defaut : 1
+
+Pour cacher la branche dans vim-status-quo : >
+    let g:statusquo_hidden = ['branch']
+<
+==============================================================================
+5. LIMITES                                              *branchmanager-limits*
+
+- Une branche changee dans un autre terminal s'affiche quand Vim reprend le
+  focus, si votre terminal le signale, sinon apres la touche suivante et une
+  pause de 'updatetime' (4 secondes par defaut).
+- Le format "reftable" des versions recentes de Git ne peut pas etre lu
+  directement : la commande git est lancee, seulement quand une branche a
+  change.
+- Les variables $GIT_DIR et $GIT_WORK_TREE ne sont pas utilisees.
+
+ vim:tw=78:ts=8:ft=help:norl:

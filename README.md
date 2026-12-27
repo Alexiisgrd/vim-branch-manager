@@ -1,5 +1,7 @@
 # vim-branch-manager
 
+English | [French](README.fr.md)
+
 **The Git branch of your file, in the status line.** No program is run, so Vim
 is never slowed down. For every Vim from 8.0 on.
 

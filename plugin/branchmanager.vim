@@ -36,16 +36,20 @@ if !exists('g:tuner_registry')
 endif
 let g:tuner_registry['vim-branch-manager'] = {
       \ 'description': 'Name of the current Git branch, for the status line (:BranchManager).',
+      \ 'description_fr': 'Nom de la branche Git courante, pour la barre d''etat (:BranchManager).',
       \ 'options': [
       \   {'name': 'branchmanager_prefix', 'type': 'string', 'default': '',
       \    'on_change': 'branchmanager#redraw',
-      \    'description': 'Text before the name of the branch, for example "git:".'},
+      \    'description': 'Text before the name of the branch, for example "git:".',
+      \    'description_fr': 'Texte devant le nom de la branche, par exemple "git:".'},
       \   {'name': 'branchmanager_length', 'type': 'number', 'default': 30,
       \    'on_change': 'branchmanager#redraw',
-      \    'description': 'Longest name, in characters; a longer one is cut. 0: no limit.'},
+      \    'description': 'Longest name, in characters; a longer one is cut. 0: no limit.',
+      \    'description_fr': 'Nom le plus long, en caracteres ; un nom plus long est coupe. 0 : pas de limite.'},
       \   {'name': 'branchmanager_state', 'type': 'bool', 'default': 1,
       \    'on_change': 'branchmanager#redraw',
-      \    'description': 'Show what is in progress: main|MERGE, REBASE, BISECT...'},
+      \    'description': 'Show what is in progress: main|MERGE, REBASE, BISECT...',
+      \    'description_fr': 'Montrer ce qui est en cours : main|MERGE, REBASE, BISECT...'},
       \ ]}
 
 let &cpo = s:save_cpo
